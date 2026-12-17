@@ -2,66 +2,66 @@
 
 <img src="packaging/max-monitor.svg" alt="max-monitor" width="96" align="right">
 
-تسک‌منیجر و مانیتورینگ سیستم بومی لینوکس با هستهٔ `Rust` و رابط گرافیکی `Qt 6 / QML`، طراحی‌شده برای هماهنگی کامل با **GNOME** و **KDE Plasma** (تم تیره/روشن و رنگ تاکیدی از `xdg-desktop-portal`).
+A native Linux task manager and system monitor with a `Rust` core and a `Qt 6 / QML` UI, built to feel at home on both **GNOME** and **KDE Plasma** (dark/light mode and accent color from `xdg-desktop-portal`).
 
-برنامه کاملاً محلی است: هیچ درخواست شبکه‌ای ارسال نمی‌کند، هیچ وابستگی به `CDN` ندارد و هرگز با دسترسی `root` اجرا نمی‌شود.
+The app is fully local: it makes no network requests, has no `CDN` dependencies, and never runs with `root` privileges.
 
-## قابلیت‌ها
+## Features
 
-فهرست کامل و به‌روز در [FEATURES.md](FEATURES.md) است. خلاصه:
+The full, up-to-date list lives in [FEATURES.md](FEATURES.md). Summary:
 
-- **داشبورد زندهٔ تب‌بندی‌شده:** `CPU` (کل، هر هسته، فرکانس، `RAPL`، `Load Average`، پروفایل انرژی)، حافظه (`RAM`/`Swap`/`ZRAM`/`PSI`)، `GPU` (`NVIDIA`/`AMD`/`Intel`)، دیسک و `S.M.A.R.T`، شبکه، باتری و سنسورها. هر بخش فقط وقتی باز باشد پایش می‌شود.
-- **مدیریت پروسه‌ها:** نمای مسطح و درختی، گروه‌بندی برنامه‌های دسکتاپ با آیکون و نام واقعی از `.desktop` و بستن یکجای کل برنامه، فیلتر شرطی (`ram:>500MB`، `cpu:>10`، `state:zombie`)، میانبرهای `htop`/`btop` (`F5`، `F6`، `F9`، `/`)، سیگنال، فریز/ادامه، `Nice`، `CPU Affinity` و محدودسازی با `cgroups v2`.
-- **بازرس پروسه و پورت‌های باز:** خط فرمان کامل، `PSS`، `Disk I/O`، فایل‌های باز، پورت‌ها و سوکت‌های هر پروسه؛ تب اختصاصی `Open Ports` با نگاشت پورت به پروسهٔ مالک.
-- **سرویس‌ها و لاگ‌ها:** مدیریت `systemd` (کاربری و سیستمی) با `journalctl` زنده، لاگ‌های `System`/`Kernel`/`Boot`/`User`/`Auth` با فیلتر شدت، مدیریت `XDG Autostart` و تحلیل زمان بوت (`systemd-analyze`).
-- **ابزارهای حرفه‌ای:** شکارچی جهش ناگهانی (`Spike Catcher`)، مدیریت کانتینرهای `Docker`/`Podman`، هشدار دسکتاپ در عبور از آستانه، پالت دستور (`Ctrl+K`)، پنجرهٔ شناور `Compact HUD`، عدد زنده روی آیکون `Tray`، صفحهٔ `About This PC` و خروجی گزارش عیب‌یابی (`Markdown` / `JSON`).
+- **Tabbed live dashboard:** `CPU` (total, per-core, frequency, `RAPL`, `Load Average`, power profile), memory (`RAM`/`Swap`/`ZRAM`/`PSI`), `GPU` (`NVIDIA`/`AMD`/`Intel`), storage and `S.M.A.R.T`, network, battery and sensors. Each section is polled only while it is open.
+- **Process management:** flat and tree views, desktop applications grouped with real names and icons from `.desktop` files plus quit-app for the whole group, conditional filters (`ram:>500MB`, `cpu:>10`, `state:zombie`), `htop`/`btop`-style keys (`F5`, `F6`, `F9`, `/`), signals, freeze/resume, `Nice`, `CPU Affinity`, and `cgroups v2` limits.
+- **Process inspector and open ports:** full command line, `PSS`, `Disk I/O`, open files, ports and sockets per process; a dedicated `Open Ports` tab mapping each port to its owning process.
+- **Services and logs:** `systemd` management (user and system) with live `journalctl`, `System`/`Kernel`/`Boot`/`User`/`Auth` logs with severity filter, `XDG Autostart` management and boot analysis (`systemd-analyze`).
+- **Power tools:** `Spike Catcher` for past usage peaks, `Docker`/`Podman` container management, desktop alerts on threshold crossings, command palette (`Ctrl+K`), floating `Compact HUD`, live metric number on the `Tray` icon, `About This PC` page, and diagnostic reports (`Markdown` / `JSON`).
 
-## معماری
+## Architecture
 
-| بخش | فناوری | نقش |
-|-----|--------|-----|
-| `core/` | Rust (edition 2021) | کتابخانهٔ `max-monitor-core` با `C ABI` و باینری `max-monitor-cli` — تنها محل خواندن `/proc`، `/sys`، سنسورها، `GPU` و محاسبهٔ نرخ‌ها |
-| `ui/` | C++20 + Qt 6 (`Quick`, `QuickControls2`, `Widgets`, `DBus`, `Svg`) + QML | پنجرهٔ اصلی، پل ارتباطی با هسته (`MonitorBridge`) و تم تطبیقی (`ThemeBridge`) |
-| `packaging/` | — | فایل `.desktop` و آیکون `SVG` برای یکپارچگی با دسکتاپ |
+| Part | Technology | Role |
+|------|------------|------|
+| `core/` | Rust (edition 2021) | `max-monitor-core` library with a `C ABI` and the `max-monitor-cli` binary — the only place that reads `/proc`, `/sys`, sensors and `GPU` data and computes rates |
+| `ui/` | C++20 + Qt 6 (`Quick`, `QuickControls2`, `Widgets`, `DBus`, `Svg`) + QML | Main window, core bridge (`MonitorBridge`) and adaptive theme (`ThemeBridge`) |
+| `packaging/` | — | `.desktop` file and `SVG` icon for desktop integration |
 
-هستهٔ Rust به‌صورت کتابخانهٔ استاتیک (`core/target/release/libmax_monitor_core.a`) در بیلد `CMake` لینک می‌شود.
+The Rust core is linked into the `CMake` build as a static library (`core/target/release/libmax_monitor_core.a`).
 
-## پیش‌نیازها
+## Prerequisites
 
-- `rustc` و `cargo`
-- `cmake` (≥ 3.22)، `ninja`، کامپایلر با پشتیبانی `C++20`
-- `Qt 6`: روی دبیان/اوبونتو `qt6-base-dev`، `qt6-declarative-dev`، `qt6-svg-dev`، `qt6-tools-dev` و `libqt6dbus6`
-- ابزارهای اختیاری زمان اجرا (در صورت نبود، برنامه بدون کرش با پیام وضعیت ادامه می‌دهد): `systemctl`، `journalctl`، `systemd-analyze`، `smartctl`، `nvidia-smi`، `docker` / `podman`
+- `rustc` and `cargo`
+- `cmake` (≥ 3.22), `ninja`, a compiler with `C++20` support
+- `Qt 6`: on Debian/Ubuntu `qt6-base-dev`, `qt6-declarative-dev`, `qt6-svg-dev`, `qt6-tools-dev` and `libqt6dbus6`
+- Optional runtime tools (if missing, the app keeps working and shows a status message instead of crashing): `systemctl`, `journalctl`, `systemd-analyze`, `smartctl`, `nvidia-smi`, `docker` / `podman`
 
-## ساخت و اجرا
+## Build and run
 
 ```bash
-# بیلد کامل هستهٔ Rust (release) و رابط Qt 6
+# Full build: Rust core (release) + Qt 6 UI
 make build
 
-# اجرای تست‌های Rust و C++/Qt
+# Run Rust and C++/Qt tests
 make test
 
-# اجرای برنامه
+# Run the app
 make run
 
-# گزارش عیب‌یابی متنی از خط فرمان
+# Text diagnostic report from the CLI
 make cli
-# یا مستقیماً:
+# or directly:
 cargo run --manifest-path core/Cargo.toml --bin max-monitor-cli -- snapshot
 cargo run --manifest-path core/Cargo.toml --bin max-monitor-cli -- json
 ```
 
-`make check` استاندارد اسناد را با اسکریپت محلی `check-agents.sh` بررسی می‌کند.
+`make check` validates the docs with the local `check-agents.sh` script.
 
-### نصب روی دسکتاپ
+### Desktop install
 
 ```bash
-./install.sh              # باینری، لانچر ~/.local/bin/max-monitor، فایل .desktop، آیکون و بازسازی کش KDE
-./install.sh --uninstall  # حذف هر سه
+./install.sh              # launcher in ~/.local/bin/max-monitor, .desktop file, icon, KDE cache refresh
+./install.sh --uninstall  # remove all three
 ```
 
-لانچر به باینری داخل همین مخزن (`build/max-monitor`) اشاره می‌کند؛ پس از هر `make build` نیازی به نصب مجدد نیست. نصب دستی (بدون اسکریپت) هم به همین شکل است — فایل `.desktop` نام `max-monitor` را با `Icon=max-monitor` صدا می‌زند:
+The launcher points at the binary inside this checkout (`build/max-monitor`), so no reinstalling is needed after `make build`. Manual install works the same way (the `.desktop` file's `Exec=` and `Icon=` both use `max-monitor`):
 
 ```bash
 install -Dm755 build/max-monitor ~/.local/bin/max-monitor
@@ -70,24 +70,24 @@ install -Dm644 packaging/max-monitor.svg ~/.local/share/icons/hicolor/scalable/a
 update-desktop-database ~/.local/share/applications && kbuildsycoca6 --noincremental
 ```
 
-## دسترسی و امنیت
+## Privileges and security
 
-- برنامه همیشه با دسترسی کاربر عادی اجرا می‌شود. کارهای نیازمند مجوز مدیر (مثل کنترل سرویس‌های سیستمی) فقط در لحظهٔ نیاز از مسیر `Polkit` / `pkexec` انجام می‌شوند.
-- فراخوانی ابزارهای سیستمی فقط با آرگومان‌های مجزا و بدون `sh -c` است؛ `PID`، نام واحد `systemd` و نام کانتینرها پیش از ارسال اعتبارسنجی می‌شوند.
-- قواعد کامل ضد‌رگرسیون در [security_guides.md](security_guides.md) است.
+- The app always runs as a regular user. Operations that need administrator rights (e.g. controlling system services) go through `Polkit` / `pkexec` only when needed.
+- External tools are invoked with explicit argument arrays, never `sh -c`; `PID`s, `systemd` unit names and container names are validated before use.
+- The full regression rules are in [security_guides.md](security_guides.md).
 
-## ساختار مخزن
+## Repository layout
 
 ```text
-core/       هستهٔ Rust: metrics، process، ports، gpu، history، logs، systemd، apps، containers، about، snapshot، ffi
-ui/         برنامهٔ Qt 6 / QML: src/ (C++ و پل‌ها)، qml/pages و qml/components، tests/
-packaging/  فایل .desktop و آیکون
-docs زنده:  FEATURES.md (قابلیت‌ها)، features-log.md (تاریخ فازها)، security_guides.md (امنیت)، AGENTS.md (راهنمای توسعه)
+core/       Rust core: metrics, process, ports, gpu, history, logs, systemd, apps, containers, about, snapshot, ffi
+ui/         Qt 6 / QML app: src/ (C++ and bridges), qml/pages and qml/components, tests/
+packaging/  .desktop file and icon
+live docs:  FEATURES.md (features), features-log.md (phase history), security_guides.md (security), AGENTS.md (dev guide)
 ```
 
-## اسناد
+## Docs
 
-- [FEATURES.md](FEATURES.md) — تنها مرجع قابلیت‌های محصول
-- [features-log.md](features-log.md) — تاریخ‌نگار فازهای توسعه
-- [security_guides.md](security_guides.md) — قواعد امنیتی
-- [AGENTS.md](AGENTS.md) — راهنمای توسعه‌دهنده/عامل
+- [FEATURES.md](FEATURES.md) — single source of truth for product features
+- [features-log.md](features-log.md) — development phase history
+- [security_guides.md](security_guides.md) — security rules
+- [AGENTS.md](AGENTS.md) — developer/agent guide
