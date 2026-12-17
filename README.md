@@ -56,12 +56,18 @@ cargo run --manifest-path core/Cargo.toml --bin max-monitor-cli -- json
 
 ### نصب روی دسکتاپ
 
-فایل‌های `packaging/` را کنار باینری بگذارید (فایل `.desktop` نام `max-monitor` را با `Icon=max-monitor` صدا می‌زند):
+```bash
+./install.sh              # باینری، لانچر ~/.local/bin/max-monitor، فایل .desktop، آیکون و بازسازی کش KDE
+./install.sh --uninstall  # حذف هر سه
+```
+
+لانچر به باینری داخل همین مخزن (`build/max-monitor`) اشاره می‌کند؛ پس از هر `make build` نیازی به نصب مجدد نیست. نصب دستی (بدون اسکریپت) هم به همین شکل است — فایل `.desktop` نام `max-monitor` را با `Icon=max-monitor` صدا می‌زند:
 
 ```bash
 install -Dm755 build/max-monitor ~/.local/bin/max-monitor
 install -Dm644 packaging/max-monitor.desktop ~/.local/share/applications/max-monitor.desktop
 install -Dm644 packaging/max-monitor.svg ~/.local/share/icons/hicolor/scalable/apps/max-monitor.svg
+update-desktop-database ~/.local/share/applications && kbuildsycoca6 --noincremental
 ```
 
 ## دسترسی و امنیت

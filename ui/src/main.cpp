@@ -28,6 +28,7 @@ public:
 int main(int argc, char* argv[]) {
     QApplication app(argc, argv);
     app.setApplicationName("Max Monitor");
+    app.setDesktopFileName("max-monitor");
     app.setOrganizationName("Max");
     app.setWindowIcon(QIcon(":/icons/max-monitor.svg"));
 
