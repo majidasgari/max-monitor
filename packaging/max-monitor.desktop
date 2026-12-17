@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Max Monitor
+GenericName=System Monitor
+Comment=Native Linux system and process monitor for GNOME and KDE
+Exec=max-monitor
+Icon=max-monitor
+Terminal=false
+Type=Application
+Categories=System;Monitor;
+Keywords=system;process;task;manager;monitor;cpu;gpu;memory;
+StartupNotify=true

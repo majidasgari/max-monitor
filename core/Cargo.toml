@@ -1,0 +1,17 @@
+[package]
+name = "max-monitor-core"
+version = "0.1.0"
+edition = "2021"
+description = "Native Linux system and process monitoring core for max-monitor"
+
+[lib]
+name = "max_monitor_core"
+crate-type = ["staticlib", "rlib"]
+
+[[bin]]
+name = "max-monitor-cli"
+path = "src/bin/max-monitor-cli.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"

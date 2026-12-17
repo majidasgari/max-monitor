@@ -1,0 +1,19 @@
+# Build artifacts
+build/
+target/
+cmake-build-*/
+*.o
+*.a
+*.so
+*.user
+*.autosave
+
+# Local environment & logs
+.env
+.env.local
+*.log
+
+# IDE
+.vscode/
+.idea/
+.DS_Store
